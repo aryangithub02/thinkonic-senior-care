@@ -604,6 +604,22 @@ window.SCUsers = (function () {
           <p class="text-body-sm text-light-on-surface-variant">${D.systemUsers.filter((u) => u.status === 'Active').length} active users · ${D.systemUsers.filter((u) => u.status === 'Pending').length} pending invitations.</p>
           <div class="mt-2">${UI.btnSecondary({ label: 'Open Users & Permissions', onclick: "window.location.hash='#users'" })}</div>
         </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-3 md:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-title-md">Backend API &amp; Supabase Health (Phase 1)</h3>
+              <p class="text-body-sm text-light-on-surface-variant">Test Express backend reachability and Supabase connectivity from localhost or GitHub Codespaces.</p>
+            </div>
+            ${UI.btnPrimary({ label: 'Test /api/health', icon: 'health_and_safety', onclick: 'window.SCUsers.testBackendHealth()' })}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="sc-api-base-url" type="url" value="${UI.esc(window.SCApi?.getBaseUrl() || 'http://localhost:3000/api')}"
+              placeholder="http://localhost:3000/api or https://<codespace>-3000.app.github.dev/api"
+              class="flex-1 min-w-[260px] rounded border border-light-outline bg-light-surface-container-lowest px-3 py-1.5 text-body-sm font-mono" />
+            ${UI.btnSecondary({ label: 'Save API URL', onclick: 'window.SCUsers.saveApiBaseUrl()' })}
+          </div>
+          <div id="sc-health-result" class="text-label-sm text-light-on-surface-variant">Not tested in this browser session yet.</div>
+        </article>
       </div>
     `;
   }
@@ -633,6 +649,25 @@ window.SCUsers = (function () {
     openUserDrawer,
     toggleUserStatus,
     sendInviteAction,
-    switchPreviewSession
+    switchPreviewSession,
+    saveApiBaseUrl: () => {
+      const val = document.getElementById('sc-api-base-url')?.value || '';
+      const saved = window.SCApi?.setBaseUrl(val);
+      window.SCUI.toast(`API URL set to ${saved}`);
+    },
+    testBackendHealth: async () => {
+      const box = document.getElementById('sc-health-result');
+      const inputVal = document.getElementById('sc-api-base-url')?.value;
+      if (inputVal && window.SCApi) window.SCApi.setBaseUrl(inputVal);
+      if (box) box.textContent = 'Checking backend health...';
+      try {
+        const res = await window.SCApi.checkHealth();
+        const db = res.payload?.data?.database || {};
+        const okText = `HTTP ${res.status} (${res.url}) — DB connected: ${Boolean(db.connected)}, status: ${db.status || 'unknown'}, tables: ${db.tablesDiscovered ?? 0}${db.latencyMs != null ? `, latency: ${db.latencyMs}ms` : ''}`;
+        if (box) box.innerHTML = `<span class="${res.ok ? 'text-light-success font-medium' : 'text-light-warning font-medium'}">${window.SCUI.esc(okText)}</span>`;
+      } catch (err) {
+        if (box) box.innerHTML = `<span class="text-light-error font-medium">Connection failed: ${window.SCUI.esc(err.message)}</span>`;
+      }
+    }
   };
 })();

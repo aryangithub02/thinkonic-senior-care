@@ -1,0 +1,24 @@
+{
+  "name": "thinkonic-senior-care-backend",
+  "version": "1.0.0",
+  "description": "Phase 1 Express.js + Supabase backend foundation for Ping Senior Care (Thinkonic Software)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "inspect-db": "node src/scripts/inspectDb.js",
+    "test:smoke": "node src/scripts/smokeTest.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

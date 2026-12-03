@@ -214,7 +214,7 @@ window.SCData = (function () {
     const u = getActiveUser();
     if (!u || u.status !== 'Active') return 'none';
     if (u.role === 'Owner') return 'write';
-    if (route === 'ping-profile') return 'read';
+    if (route === 'ping-profile' || route === 'help-support') return 'write';
     if (route === 'ping-consultations') return u.modulePermissions?.consultations || 'none';
     if (route === 'ping-contacts') return u.modulePermissions?.contacts || 'none';
     return (u.modulePermissions && u.modulePermissions[route]) || 'none';

@@ -150,10 +150,10 @@
           <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">person</span>
           <span class="sidebar-label truncate">My profile</span>
         </a>
-        <button id="btn-help-support" type="button" class="nav-item-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-body text-body-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change text-left" title="Help & Support">
+        <a href="#help-support" id="btn-help-support" class="nav-item-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-body text-body-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change" title="Help & Support">
           <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
           <span class="sidebar-label truncate">Help &amp; Support</span>
-        </button>
+        </a>
 
         <!-- User Account -->
         <div class="user-account-card flex items-center gap-gutter-md px-gutter-sm py-gutter-sm">
@@ -208,9 +208,13 @@
   <div id="global-confirm-root" class="fixed inset-0 z-[60] hidden" role="alertdialog" aria-modal="true"></div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-20 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Global Owner & Staff Assistant Root -->
+  <div id="sc-assistant-root"></div>
 
   <!-- Application Scripts (ordered dependencies, works over file:// and http://) -->
+  <script src="js/config/api.js"></script>
   <script src="js/data.js"></script>
   <script src="js/components.js"></script>
   <script src="js/charts.js"></script>
@@ -231,6 +235,7 @@
   <script src="js/pages/campaigns.js"></script>
   <script src="js/pages/reports.js"></script>
   <script src="js/pages/ping_bridge.js"></script>
+  <script src="js/pages/assistant.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

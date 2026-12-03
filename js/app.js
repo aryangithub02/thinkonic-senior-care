@@ -135,7 +135,8 @@ window.SCApp = (function () {
     'ping-products': { render: () => window.SCPingBridge.renderProducts() },
     'ping-consultations': { render: () => window.SCConsultations.render(), bind: () => window.SCConsultations.bindEvents() },
     'ping-whatsapp': { render: () => window.SCPingBridge.renderWhatsAppTemplates() },
-    'ping-profile': { render: () => window.SCPingBridge.renderProfile() }
+    'ping-profile': { render: () => window.SCPingBridge.renderProfile() },
+    'help-support': { render: () => window.SCPingBridge.renderHelpSupport() }
   };
 
   function getCurrentRoute() {
@@ -274,6 +275,7 @@ window.SCApp = (function () {
     activeRouteName = route;
 
     renderSidebar(route);
+    window.SCAssistant?.mount?.();
 
     const main = document.getElementById('main-content');
     if (!hasModuleAccess(route)) {
@@ -394,7 +396,8 @@ window.SCApp = (function () {
     document.getElementById('mobile-sidebar-close')?.addEventListener('click', closeMobileSidebar);
     document.getElementById('mobile-sidebar-backdrop')?.addEventListener('click', closeMobileSidebar);
     document.getElementById('btn-help-support')?.addEventListener('click', () => {
-      window.SCUI.toast('Senior Care UI Foundation v1.0 · Contact ID sync active', 'info');
+      closeMobileSidebar();
+      window.location.hash = '#help-support';
     });
     document.getElementById('btn-sign-out')?.addEventListener('click', () => {
       window.SCUI.confirmDialog({
@@ -410,6 +413,7 @@ window.SCApp = (function () {
         window.SCUI.closeConfirm();
         window.SCUI.closeModal();
         window.SCUI.closeDrawer();
+        window.SCAssistant?.close?.();
       }
     });
 
