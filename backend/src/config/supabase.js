@@ -1,5 +1,11 @@
 const { createClient } = require('@supabase/supabase-js');
+const ws = require('ws');
 const { getEnvConfig, validateEnvConfig } = require('./env');
+
+// Provide WebSocket transport for @supabase/realtime-js on Node.js < 22 (e.g., Codespaces Node 20)
+if (typeof globalThis.WebSocket === 'undefined') {
+  globalThis.WebSocket = ws;
+}
 
 let cachedPublicClient = null;
 let cachedAdminClient = null;
@@ -10,6 +16,9 @@ function buildClientOptions() {
       persistSession: false,
       autoRefreshToken: false,
       detectSessionInUrl: false
+    },
+    realtime: {
+      transport: ws
     }
   };
 }
